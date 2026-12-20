@@ -25,7 +25,7 @@
 > [!IMPORTANT]
 > 它是汉化主技能的配套技能，不是通用的逆向、破解或安全工具包。仓库只放技能文档，不含游戏本体、游戏资源、破解补丁或第三方工具二进制。遇到 DRM、反作弊、加壳、完整性校验等保护机制时，按技能里的“保护与风险确认”先停下询问用户；默认不继续。
 
-## 加载场景
+## 🎯 加载场景
 
 先按主技能做内容盘点。下面这些情况通常说明卡在程序层，可以加载本技能：
 
@@ -41,7 +41,7 @@
 
 建议搭配汉化主技能 [`game-localization-public`](https://github.com/newbility/Windows-PC-Game-Localization-Skill) 使用，那里有完整的流程与规则。本仓库的技能负责程序层这段，二者是上下游关系，不是互相替代。
 
-## 安装
+## 📦 安装
 
 把 `game-localization-reverse/` 整个目录放进所用 Agent 的技能目录。目录名保持 `game-localization-reverse`，与 `SKILL.md` 里的 `name` 一致。
 
@@ -58,7 +58,7 @@ New-Item -ItemType Junction -Path "$env:USERPROFILE\.dsh\skills\game-localizatio
 
 用的时候把卡点说清楚即可，例如：“数据表里找不到这段 UI 文本，用 game-localization-reverse 看一下这个 EXE。”没有程序层问题时，不必提到它。
 
-## 内容
+## 🗂️ 内容
 
 ```text
 game-localization-reverse/
@@ -75,14 +75,14 @@ game-localization-reverse/
 
 仓库自身的文档在 `README.md` 与 `NOTICE.md`，插图在 `docs/assets/`。
 
-## 安全边界
+## 🛡️ 安全边界
 
 - **默认前提**：单机、离线、自己持有游戏本体。联机或涉及在线服务的部分，即使用户确认，也要额外说明封号和影响他人的风险。
 - **保护机制先停再问**：检测到 DRM、正版或授权校验、反作弊、加壳/虚拟化、完整性/签名/防篡改校验时，默认不继续。先说明证据、风险和继续需要做什么，得到针对本项目的明确确认后再动，并写进记录。细则见 [SKILL.md](game-localization-reverse/SKILL.md) 的“保护与风险确认”。
 - 不写内核驱动，不改系统目录，不关闭安全软件。不下载或分发游戏本体、破解版、绕过工具；公开内容只放自有脚本、译表和说明。
 - 仓库不含游戏资源、游戏本体、破解补丁或第三方工具二进制。[tools.md](game-localization-reverse/references/tools.md) 只列工具名称、官方入口和使用注意，工具许可证以各自项目为准。
 
-## 参考与致谢
+## 📚 参考与致谢
 
 本技能是重新整理过的程序层手册，参考了下列公开项目的结构和经验，没有复制其代码或原文。各项目的许可与版权见 [NOTICE.md](NOTICE.md)。
 
@@ -92,6 +92,6 @@ game-localization-reverse/
 - [timeance/unity-text-locator](https://github.com/timeance/unity-text-locator)（AGPL-3.0）：Unity/TMP 字体替换与运行期文本适配经验；
 - [newbility/Windows-PC-Game-Localization-Skill](https://github.com/newbility/Windows-PC-Game-Localization-Skill)：推荐搭配的汉化主技能，仅作兼容说明，不包含其内容。
 
-## License
+## ⚖️ License
 
 [MIT](LICENSE) © 2026 lanlanLZ
