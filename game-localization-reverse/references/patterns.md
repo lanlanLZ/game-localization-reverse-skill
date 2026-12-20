@@ -1,6 +1,6 @@
 # 识别与保护信号（EXE 层）
 
-先读 SKILL.md 的“保护与风险确认”。识别是只读的；发现保护或校验信号先停下来问用户（默认不继续），不把“只试一下”当例外，也不自行脱壳或绕过。
+先读 SKILL.md 的“保护与风险确认”。识别阶段只做只读检查；发现保护或校验信号时，停下询问用户，默认不继续。不要拿“只试一下”当例外，也不要自行脱壳或绕过。
 
 ## 1. 文件类型速判
 
@@ -15,7 +15,7 @@
 - **区段名**
   - 常见 MSVC：`.text`、`.rdata`、`.data`、`.rsrc`、`.reloc`，可能另有 `.pdata`。
   - .NET：常见 `.text` + `.rsrc` + `.reloc`，导入表往往只有 `mscoree.dll`。
-  - 保护壳线索（只作提示，不绝对）：`UPX0`/`UPX1`（UPX）、`.vmp0`/`.vmp1`（VMProtect）、`.themida`/`.winlice`（Themida/WinLicense）、`.aspack`/`.adata`（ASPack）、`.enigma`（Enigma Protector）、`.petite`、`.MPRESS`；另外还有入口点指向末区段、导入表极小、区段熵高、可读字符串很少等迹象。
+  - 保护壳线索只能作为提示，不能仅凭它定性：`UPX0`/`UPX1`（UPX）、`.vmp0`/`.vmp1`（VMProtect）、`.themida`/`.winlice`（Themida/WinLicense）、`.aspack`/`.adata`（ASPack）、`.enigma`（Enigma Protector）、`.petite`、`.MPRESS`；另有入口点指向末区段、导入表极小、区段熵高、可读字符串很少等迹象。
 - **资源**：有 `.rsrc` 且 Resource Hacker 能展开 → 字符串表、对话框、图标、字体等（场景 2）。
 - **签名**：`Get-AuthenticodeSignature` 看 `Status` 与签名者；有签名只说明文件被签名，不代表不能汉化；改动会使签名失效，若程序校验签名 → 先停下来问用户（默认不继续）。
 - **版本信息**：FileVersion / ProductVersion / CompanyName 记入记录，便于对应游戏更新与多份副本。
@@ -27,7 +27,9 @@
 - Ren'Py：`game/*.rpyc`、`game/archive.rpa`。
 - GameMaker：`data.win`（IFF 格式）。
 - RPG Maker：VX/Ace 看 `*.rgss2a`/`*.rgss3a` 与 `Data/*.rvdata*`；MV/MZ 看 `www/` 或 `js/` 与 `data/*.json`（加密资源可能是 `*.rpgmvp`、`*.png_` 等）。
-- Godot：`*.pck` 与启动器；KiriKiri：`*.xp3`（如 `data.xp3`）；Wolf RPG Editor：`Data.wolf`；NScripter：`nscript.dat`/`arc.nsa`；Flash/Scaleform：`.swf`（`SWF`/`CWS`/`ZWS`，Scaleform 也可能以 `GFX` 嵌在引擎包内）；Adobe AIR：`META-INF/AIR`；Java：`.jar` 与附带的 JRE。
+- Godot：`*.pck` 与启动器；
+- KiriKiri：`*.xp3`（如 `data.xp3`）；Wolf RPG Editor：`Data.wolf`；NScripter：`nscript.dat`/`arc.nsa`；
+- Flash/Scaleform：`.swf`（`SWF`/`CWS`/`ZWS`，Scaleform 也可能以 `GFX` 嵌在引擎包内）；Adobe AIR：`META-INF/AIR`；Java：`.jar` 与附带的 JRE。
 - 数据层能解决的按所用汉化技能的引擎速查处理；本技能只在**必须**碰程序/加载层时介入。
 - 以上只是只读识别线索：不熟悉的数据格式先用成熟解包器/官方脚本看结构，不在没弄清格式前手改二进制；工具见 `tools.md`。
 
@@ -37,7 +39,7 @@
 - **保护壳/虚拟化**：VMProtect、Themida/WinLicense、Enigma Protector、ASPack、UPX（只识别）、Obsidium 等；区段/熵/导入表异常但无法 100% 确认时，按疑似处理并记录证据，先停下来问用户，不自行脱壳。
 - **自校验/防篡改**：启动提示完整性、哈希或签名错误；程序/加载器定期比对文件；安装器带“校验/修复”并会把文件改回原样。
 - **内核驱动与反调试**：游戏目录带 `.sys` 驱动、反调试/反虚拟机检测、调试器一开就退出。
-- 遇到以上任一信号，把这些证据（文件名、版本、截图、日志）和风险告诉用户：继续可能需要脱壳、绕过校验、改副本或换加载层；说明后问用户是否继续，默认不继续。用户明确确认后才在本项目继续，并把确认原话与日期写进记录；未确认就停手（可建议官方中文、放弃或换版本）。
+- 出现以上任一信号时，把证据（文件名、版本、截图、日志）和风险一并告知用户：继续可能需要脱壳、绕过校验、修改副本或更换加载层。说明后询问是否继续，默认不继续；只有用户明确确认，才在本项目继续，并把原话与日期写进记录。未确认就停手，可以建议官方中文、放弃或换版本。
 
 ## 5. 编码与文本
 

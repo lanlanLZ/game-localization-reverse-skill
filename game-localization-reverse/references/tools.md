@@ -1,14 +1,14 @@
 # 逆向工具表（EXE 层）
 
-本表只是查询卡：只列程序层汉化常用的只读/最小编辑工具；具体使用流程与已实测配置按所用汉化技能，不在这里重复。安装以官网、GitHub Releases 为准，许可证以各自 LICENSE 或官网为准。**工具本体不随汉化发布包分发**，发布说明给名称与链接即可。
+本表用于查工具，只列程序层汉化常用的只读或轻量编辑工具；具体流程与已实测配置按所用汉化技能，不在这里重复。安装以官网和 GitHub Releases 为准，许可证以各自 LICENSE 或官网为准。**工具本体不随汉化发布包分发**，发布说明给出名称与链接即可。
 
 ## 选型顺序
 
-1. 先识别：DIE + 字符串提取 → 判断 Win32 资源、.NET、native 还是加壳。
-2. 再选编辑器：Win32 资源 → Resource Hacker 或 pefile；.NET → dnSpyEx / ILSpy；native 大程序 → Ghidra；动态确认 → x64dbg（先确认没有保护/反调试，按 SKILL.md 的“保护与风险确认”）；加载路径 → Process Monitor / Process Explorer。
-3. 安装器/压缩包 → 7-Zip、innoextract；Electron → @electron/asar；DOS 老程序 → DOSBox。
-4. 编码/字库/文本排查 → fontTools、FontForge；图字/影片 → Tesseract、GIMP、ffmpeg；运行期文本定位 → Textractor（只读定位）；已确认需要加载层 → BepInEx、XUnity.AutoTranslator（先过保护确认门）。
-5. 其它引擎/封装 → 先用工具表末尾的成熟解包器只读盘点；能回到数据层就交回所用汉化技能，不要为汉化去绕加密/DRM。
+1. 识别：DIE 加字符串提取，判断是 Win32 资源、.NET、native 还是加壳。
+2. 选编辑器：Win32 资源用 Resource Hacker 或 pefile；.NET 用 dnSpyEx 或 ILSpy；native 大程序用 Ghidra；动态确认用 x64dbg（先确认没有保护或反调试，按 SKILL.md 的“保护与风险确认”）；加载路径用 Process Monitor 或 Process Explorer。
+3. 安装器与压缩包用 7-Zip、innoextract；Electron 用 @electron/asar；DOS 老程序用 DOSBox。
+4. 编码、字库与文本排查用 fontTools、FontForge；图字与影片用 Tesseract、GIMP、ffmpeg；运行期文本定位用 Textractor（只读）；已确认需要加载层时再用 BepInEx、XUnity.AutoTranslator（先过保护确认门）。
+5. 其他引擎与封装，先用工具表末尾的成熟解包器只读盘点。能回到数据层就交回所用汉化技能，不要为了汉化去绕加密或 DRM。
 
 ## 系统自带（无需另装）
 
@@ -74,12 +74,12 @@
 - **7-Zip / innoextract**：只解到临时目录，不改安装器本体与原安装包。
 - **fontTools / FontForge**：先只读核对 cmap/字形覆盖与度量，再决定换字体或补字模；字形表/图集与流式数据的约束见 `encoding-fonts.md`。
 - **Tesseract / GIMP / ffmpeg**：OCR 与缩略图结果只作草稿，最终以游戏内原尺寸渲染为准；影片字幕先查有无字幕轨，改视频前确认引擎支持的编解码（`scenarios.md` 场景 9/10）。
-- **GARbro / QuickBMS / GDRE Tools / FFDec / UABEA**：先只读解包与识别格式，脚本/工具从官方或项目页获取并登记来源与哈希；加密资源、DRM 或完整性校验先过保护确认门，不为了汉化去破解受保护内容。
-- **BepInEx / XUnity.AutoTranslator / Textractor**：属于加载/注入/定位层，先确认游戏是否受反作弊/完整性/DRM 保护，按 SKILL.md 的确认门处理；Textractor 只用于定位文本，不当作发布用的注入方案；适配器只作为最后手段（`runtime-hooks.md`）。
+- **GARbro / QuickBMS / GDRE Tools / FFDec / UABEA**：先只读解包、识别格式；脚本和工具从官方或项目页获取，并登记来源与哈希。加密资源、DRM 或完整性校验要先过保护确认门，不为了汉化去破解受保护内容。
+- **BepInEx / XUnity.AutoTranslator / Textractor**：属于加载、注入或定位层，先确认游戏是否受反作弊、完整性校验或 DRM 保护，再按 SKILL.md 的确认门处理。Textractor 只用于定位文本，不作为发布用的注入方案；适配器只作最后手段（`runtime-hooks.md`）。
 - 以上工具不随汉化发布包分发；发布只写名称、版本与官方链接，第三方运行时的再分发规则见所用汉化技能。
 
 ## 登记
 
-- 来源只走官网或 GitHub Releases，不用转载站或“破解版”。
+- 只从官网或 GitHub Releases 获取，不用转载站或“破解版”。
 - 首次引入记：名称、版本、来源 URL、许可证、SHA-256；写进项目工具清单（位置按所用汉化技能约定），更新后重记。
 - 项目里不留安装包；发布包不带工具本体。GPL/LGPL 与闭源免费软件尤其只给链接。
