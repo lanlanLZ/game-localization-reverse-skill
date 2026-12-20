@@ -45,7 +45,20 @@
 
 本技能按 [Agent Skills](https://agentskills.io/specification) 规范组织，只有 `SKILL.md` 和 Markdown 参考文件，不依赖 DSH 专有的工具或配置，因此 Claude Code、Codex CLI、Gemini CLI 等支持 Agent Skills 的客户端都能用。推荐同时安装汉化主技能 [`game-localization-public`](https://github.com/newbility/Windows-PC-Game-Localization-Skill)。
 
-下面每段命令都可以整段复制到 **Windows PowerShell** 运行。命令会下载本仓库 `main` 分支的 ZIP，把 `game-localization-reverse/` 放进对应客户端的用户级技能目录；重跑会覆盖更新。需要能访问 GitHub。
+### 直接让你的 AI 安装（推荐）
+
+复制下面这段话，发给当前使用的 AI：
+
+```text
+请帮我安装一个 Agent 技能：https://github.com/lanlanLZ/game-localization-reverse-skill
+把仓库里的 game-localization-reverse/ 目录安装到你当前客户端（DSH / Claude Code / Codex CLI / Gemini CLI 等）的用户级技能目录。如果不确定该用哪个目录，先读仓库 README 的“安装”一节；安装后确认技能可以被发现，并告诉我安装到了哪里。
+```
+
+AI 通常会自己判断所在客户端，下载仓库并把技能放进用户级技能目录；如果它没有写入权限或网络受限，会提示你改用下面的手动命令。安装后如果当前会话没有刷新，重开会话。
+
+### 手动安装（PowerShell）
+
+如果 AI 无法执行命令，或者你想自己装，就按客户端选择下面一段，整段复制到 **Windows PowerShell** 运行。命令会下载本仓库 `main` 分支的 ZIP，把 `game-localization-reverse/` 放进对应客户端的用户级技能目录；重跑即可更新。需要能访问 GitHub。
 
 ### DeepSeek Harness（DSH）
 
