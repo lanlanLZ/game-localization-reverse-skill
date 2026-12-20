@@ -43,18 +43,74 @@
 
 ## 📦 安装
 
-把 `game-localization-reverse/` 整个目录放进所用 Agent 的技能目录。目录名保持 `game-localization-reverse`，与 `SKILL.md` 里的 `name` 一致。
+本技能按 [Agent Skills](https://agentskills.io/specification) 规范组织，只有 `SKILL.md` 和 Markdown 参考文件，不依赖 DSH 专有的工具或配置，因此 Claude Code、Codex CLI、Gemini CLI 等支持 Agent Skills 的客户端都能用。推荐同时安装汉化主技能 [`game-localization-public`](https://github.com/newbility/Windows-PC-Game-Localization-Skill)。
 
-**DeepSeek Harness（DSH）** 用户级技能：
+下面每段命令都可以整段复制到 **Windows PowerShell** 运行。命令会下载本仓库 `main` 分支的 ZIP，把 `game-localization-reverse/` 放进对应客户端的用户级技能目录；重跑会覆盖更新。需要能访问 GitHub。
+
+### DeepSeek Harness（DSH）
 
 ```powershell
-New-Item -ItemType Junction -Path "$env:USERPROFILE\.dsh\skills\game-localization-reverse" `
-  -Target "<本仓库路径>\game-localization-reverse"
+$dst = "$env:USERPROFILE\.dsh\skills\game-localization-reverse"
+$tmp = Join-Path $env:TEMP ("glr-" + [guid]::NewGuid())
+New-Item -ItemType Directory -Force $tmp | Out-Null
+Invoke-WebRequest "https://github.com/lanlanLZ/game-localization-reverse-skill/archive/refs/heads/main.zip" -OutFile "$tmp\repo.zip"
+Expand-Archive "$tmp\repo.zip" -DestinationPath $tmp
+$src = Get-ChildItem $tmp -Directory | Select-Object -First 1
+New-Item -ItemType Directory -Force $dst | Out-Null
+Copy-Item (Join-Path $src.FullName "game-localization-reverse\*") $dst -Recurse -Force
+Remove-Item -Recurse -Force $tmp
 ```
 
-也可以复制目录，不建 Junction。项目级技能可放进项目的 `.dsh/skills/`，是否扫描取决于宿主版本。
+装好后，在技能列表里确认出现 `game-localization-reverse`；如果当前会话没有刷新，重开会话。
 
-**Codex、Claude、Gemini 等读取 Agent Skills 的工具**按各自约定放置：项目级可放在 `.agents/skills/game-localization-reverse/` 或 `.claude/skills/game-localization-reverse/` 下。安装或重开会话后，确认技能列表中出现 `game-localization-reverse`。
+### Claude Code
+
+```powershell
+$dst = "$env:USERPROFILE\.claude\skills\game-localization-reverse"
+$tmp = Join-Path $env:TEMP ("glr-" + [guid]::NewGuid())
+New-Item -ItemType Directory -Force $tmp | Out-Null
+Invoke-WebRequest "https://github.com/lanlanLZ/game-localization-reverse-skill/archive/refs/heads/main.zip" -OutFile "$tmp\repo.zip"
+Expand-Archive "$tmp\repo.zip" -DestinationPath $tmp
+$src = Get-ChildItem $tmp -Directory | Select-Object -First 1
+New-Item -ItemType Directory -Force $dst | Out-Null
+Copy-Item (Join-Path $src.FullName "game-localization-reverse\*") $dst -Recurse -Force
+Remove-Item -Recurse -Force $tmp
+```
+
+在会话中输入 `/skills` 可以确认它已出现；调用时写 `/game-localization-reverse`，或在描述匹配时自动加载。
+
+### Codex CLI、Gemini CLI 与其他 Agent Skills 客户端
+
+```powershell
+$dst = "$env:USERPROFILE\.agents\skills\game-localization-reverse"
+$tmp = Join-Path $env:TEMP ("glr-" + [guid]::NewGuid())
+New-Item -ItemType Directory -Force $tmp | Out-Null
+Invoke-WebRequest "https://github.com/lanlanLZ/game-localization-reverse-skill/archive/refs/heads/main.zip" -OutFile "$tmp\repo.zip"
+Expand-Archive "$tmp\repo.zip" -DestinationPath $tmp
+$src = Get-ChildItem $tmp -Directory | Select-Object -First 1
+New-Item -ItemType Directory -Force $dst | Out-Null
+Copy-Item (Join-Path $src.FullName "game-localization-reverse\*") $dst -Recurse -Force
+Remove-Item -Recurse -Force $tmp
+```
+
+Codex CLI 的用户级目录是 `~/.agents/skills/`，在提示词里可以用 `$game-localization-reverse` 点名。Gemini CLI 同样识别 `~/.agents/skills/`，也可以用它自带的安装命令：
+
+```powershell
+gemini skills install https://github.com/lanlanLZ/game-localization-reverse-skill.git --path game-localization-reverse --consent
+```
+
+其他兼容 Agent Skills 的客户端，按该客户端的文档把 `game-localization-reverse/` 放进 skills 目录，保持 `.../skills/game-localization-reverse/SKILL.md` 的结构即可。
+
+**项目级安装**：在项目根目录运行同样的命令，把第一行 `$dst` 换成下表的项目级路径即可，其余不变。
+
+| 客户端 | 用户级目录 | 项目级目录 | 确认/调用 |
+| --- | --- | --- | --- |
+| DSH | `~/.dsh/skills/game-localization-reverse/` | `.dsh/skills/game-localization-reverse/` | 技能列表可见；直接用文字描述程序层卡点 |
+| Claude Code | `~/.claude/skills/game-localization-reverse/` | `.claude/skills/game-localization-reverse/` | `/skills`；`/game-localization-reverse` 或自动加载 |
+| Codex CLI | `~/.agents/skills/game-localization-reverse/` | `.agents/skills/game-localization-reverse/` | 提示词中用 `$game-localization-reverse` 点名 |
+| Gemini CLI | `~/.agents/skills/`（或 `~/.gemini/skills/`） | `.agents/skills/`（或 `.gemini/skills/`） | `/skills list` 确认，再在任务中点名 |
+
+目录约定见各客户端文档：[Agent Skills 规范](https://agentskills.io/specification)、[Claude Code Skills](https://code.claude.com/docs/en/skills)、[Codex Skills](https://learn.chatgpt.com/docs/build-skills)、[Gemini CLI Skills](https://geminicli.com/docs/cli/skills/)。
 
 用的时候把卡点说清楚即可，例如：“数据表里找不到这段 UI 文本，用 game-localization-reverse 看一下这个 EXE。”没有程序层问题时，不必提到它。
 
