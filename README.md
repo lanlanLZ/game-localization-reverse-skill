@@ -80,6 +80,7 @@ game-localization-reverse/
    ├─ patterns.md           PE / .NET / 引擎封装 / 编码识别与保护信号
    ├─ encoding-fonts.md     代码页、多字节破坏点、字形码表与 CJK 换行
    ├─ runtime-hooks.md      代理 DLL、加载时/绘制时替换、运行时翻译适配器
+   ├─ debugging.md          程序层故障排查：复现取证、找对照、单假设验证、最小修复
    ├─ engine-quickref.md    常见引擎入口、TMP/位图字库、排版预检与加载层速查
    └─ record.md             逆向记录模板与示例
 ```
