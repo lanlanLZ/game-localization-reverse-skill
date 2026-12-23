@@ -13,6 +13,7 @@
   <img alt="配套-game-localization-public" src="https://img.shields.io/badge/配套-game--localization--public-A9761C?style=for-the-badge&labelColor=26221C">
   <img alt="场景-11 类" src="https://img.shields.io/badge/场景-11_类-6B6457?style=for-the-badge&labelColor=26221C">
   <img alt="许可-MIT" src="https://img.shields.io/badge/许可-MIT-3F8F5E?style=for-the-badge&labelColor=26221C">
+  <img alt="更新-2026.12.23" src="https://img.shields.io/badge/更新-2026.12.23-6B6457?style=for-the-badge&labelColor=26221C">
 </p>
 
 <p align="center">
@@ -69,6 +70,21 @@ AI 通常会先判断自己所在的客户端，再把技能装到对应的用�
 
 实际使用时把卡点说清楚即可，例如：“数据表里找不到这段 UI 文本，用 game-localization-reverse 看一下这个 EXE。”没有程序层问题时，不必特意提到它。
 
+## 🔄 更新
+
+Agent Skills 没有自动更新：已经装到技能目录里的文件是本机的副本，不会自己变化。要拿到新内容，可以按下面任一种方式：
+
+**让 AI 更新**：把下面这段话发给当前客户端里的 AI：
+
+```text
+请帮我把已安装的 game-localization-reverse 技能更新到最新版本：https://github.com/lanlanLZ/game-localization-reverse-skill
+先看仓库的 README「更新」一节，比较本地和远端的差异；保留我的本地修改；确认后再更新，更新后确认技能能被发现。
+```
+
+**git 安装的**：如果技能目录里有 `.git`，在技能目录执行 `git pull --ff-only`。有冲突说明本地改过，先备份再处理。
+
+更新只覆盖 `game-localization-reverse/` 目录，不动汉化主技能。每次更新的内容记在 [CHANGELOG.md](CHANGELOG.md)；当前内容日期：**2026-12-23**。
+
 ## 🗂️ 内容
 
 ```text
@@ -76,7 +92,7 @@ game-localization-reverse/
 ├─ SKILL.md                 入口：触发条件、保护确认门、五步最小闭环
 └─ references/
    ├─ scenarios.md          11 类场景：怎么认、怎么定位、怎么改、怎么验、何时停下来问
-   ├─ tools.md              工具用途、官方入口与许可提示
+   ├─ tools.md              工具用途、官方下载/安装与许可提示
    ├─ patterns.md           PE / .NET / 引擎封装 / 编码识别与保护信号
    ├─ encoding-fonts.md     代码页、多字节破坏点、字形码表与 CJK 换行
    ├─ runtime-hooks.md      代理 DLL、加载时/绘制时替换、运行时翻译适配器
@@ -85,14 +101,20 @@ game-localization-reverse/
    └─ record.md             逆向记录模板与示例
 ```
 
-仓库自身的文档在 `README.md` 与 `NOTICE.md`，插图在 `docs/assets/`。
+仓库自身的文档在 `README.md`、`CHANGELOG.md` 与 `NOTICE.md`，插图在 `docs/assets/`。
+
+## 🧰 缺工具时
+
+本技能只带文档，不带第三方工具二进制。发现当前卡点缺工具时，会先停下来，只列当前需要的 1–3 个工具：工具名、用途、官方下载页或安装命令，以及装好后怎么确认；等你确认装好后再继续。
+
+工具入口集中在 [tools.md](game-localization-reverse/references/tools.md)。不会让你一次装完整张表，也不会从网盘、转载站找安装包。你不想装或装不上时，会先退回不需要该工具的静态检查，或者明确说明卡在哪里。
 
 ## 🛡️ 安全边界
 
 - **默认前提**：单机、离线、自己持有游戏本体。联机或涉及在线服务的部分，即使用户确认，也要额外说明封号和影响他人的风险。
 - **保护机制先停再问**：检测到 DRM、正版或授权校验、反作弊、加壳/虚拟化、完整性/签名/防篡改校验时，默认不继续。先说明证据、风险和继续需要做什么，得到针对本项目的明确确认后再动，并写进记录。细则见 [SKILL.md](game-localization-reverse/SKILL.md) 的“保护与风险确认”。
 - 不写内核驱动，不改系统目录，不关闭安全软件。不下载或分发游戏本体、破解版、绕过工具；公开内容只放自有脚本、译表和说明。
-- 仓库不含游戏资源、游戏本体、破解补丁或第三方工具二进制。[tools.md](game-localization-reverse/references/tools.md) 只列工具名称、官方入口和使用注意，工具许可证以各自项目为准。
+- 仓库不含游戏资源、游戏本体、破解补丁或第三方工具二进制。[tools.md](game-localization-reverse/references/tools.md) 只列工具名称、官方下载/安装入口和使用注意，工具许可证以各自项目为准。
 
 ## 📚 参考与致谢
 
