@@ -64,7 +64,7 @@
 | DSH | `~/.dsh/skills/game-localization-reverse/` | `.dsh/skills/game-localization-reverse/` | 技能列表可见；直接用文字描述程序层卡点 |
 | Claude Code | `~/.claude/skills/game-localization-reverse/` | `.claude/skills/game-localization-reverse/` | `/skills`；`/game-localization-reverse` 或自动加载 |
 | Codex CLI | `~/.agents/skills/game-localization-reverse/` | `.agents/skills/game-localization-reverse/` | 提示词中用 `$game-localization-reverse` 点名 |
-| Gemini CLI | `~/.agents/skills/`（或 `~/.gemini/skills/`） | `.agents/skills/`（或 `.gemini/skills/`） | `/skills list` 确认，再在任务中点名 |
+| Gemini CLI | `~/.agents/skills/game-localization-reverse/`（或 `~/.gemini/skills/game-localization-reverse/`） | `.agents/skills/game-localization-reverse/`（或 `.gemini/skills/game-localization-reverse/`） | `/skills list` 确认，再在任务中点名 |
 
 目录约定见各客户端文档：[Agent Skills 规范](https://agentskills.io/specification)、[Claude Code Skills](https://code.claude.com/docs/en/skills)、[Codex Skills](https://learn.chatgpt.com/docs/build-skills)、[Gemini CLI Skills](https://geminicli.com/docs/cli/skills/)。
 
@@ -81,7 +81,7 @@ Agent Skills 本身没有自动更新，装到技能目录里的文件只是本�
 先看仓库的 README「更新」一节，比较本地和远端的差异；保留我的本地修改；确认后再更新，更新后确认技能能被发现。
 ```
 
-**git 安装的**：如果技能目录里有 `.git`，就在那个目录执行 `git pull --ff-only`。提示冲突说明本地改过，先备份再处理。
+**git 安装的**：只有把仓库本身克隆下来、再用符号链接或目录联接把其中的 `game-localization-reverse/` 暴露到技能目录时，才在克隆目录执行 `git pull --ff-only`。如果是把 `game-localization-reverse/` 复制进技能目录（目录内没有 `.git`），不要在那里执行 git 命令；按上面的“让 AI 更新”重新拉取并更新技能目录。提示冲突说明本地改过，先备份再处理。
 
 只更新 `game-localization-reverse/` 这个目录，不会碰汉化主技能。改动记在 [CHANGELOG.md](CHANGELOG.md)，本版内容日期是 **2026-12-23**。
 

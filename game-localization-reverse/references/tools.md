@@ -26,7 +26,7 @@
 ## 选型顺序
 
 1. 识别：DIE 加字符串提取，判断是 Win32 资源、.NET、native 还是加壳。
-2. 选编辑器：Win32 资源用 Resource Hacker 或 pefile；.NET 用 dnSpyEx 或 ILSpy；native 大程序用 Ghidra；动态确认用 x64dbg（先确认没有保护或反调试，按 SKILL.md 的“保护与风险确认”）；加载路径用 Process Monitor 或 Process Explorer。
+2. 选编辑器：Win32 资源用 Resource Hacker 编辑，pefile 只做只读解析与核对；.NET 用 dnSpyEx 或 ILSpy；native 大程序用 Ghidra；动态确认用 x64dbg（先确认没有保护或反调试，按 SKILL.md 的“保护与风险确认”）；加载路径用 Process Monitor 或 Process Explorer。
 3. 安装器与压缩包用 7-Zip、innoextract；Electron 用 @electron/asar；DOS 老程序用 DOSBox。
 4. 编码、字库与文本排查用 fontTools、FontForge；图字与影片用 Tesseract、GIMP、ffmpeg；运行期文本定位用 Textractor（只读）；已确认需要加载层时再用 BepInEx、XUnity.AutoTranslator（先过保护确认门）。
 5. 其他引擎与封装，先用工具表末尾的成熟解包器只读盘点。能回到数据层就交回所用汉化技能，不要为了汉化去绕加密或 DRM。
@@ -53,7 +53,7 @@
 | 7-Zip | 解压缩包与部分自解压安装包 | https://www.7-zip.org/download.html ；下载 Windows 安装包或便携版；`7z`（或开始菜单）可用 | LGPL（含 unRAR 限制） |
 | innoextract | 解 Inno Setup 安装包 | https://github.com/dscharrer/innoextract/releases ；下载 Windows ZIP 解压；`innoextract --version` | 见仓库 LICENSE |
 | Resource Hacker | 查看/替换 Win32 字符串、对话框、菜单、图标、字体资源 | https://www.angusj.com/resourcehacker/ ；官网 Download 下载 ZIP；打开 exe 确认 | 免费软件，再分发条款见官网 |
-| pefile（Python） | 脚本枚举/编辑 PE 资源与字符串表 | 先装 Python；`python -m pip install pefile`；`python -c "import pefile"` 能导入即确认 | MIT |
+| pefile（Python） | 只读解析 PE 头、区段、导入/导出表与资源结构，枚举字符串表和资源清单供统计核对；不用于写回或重建资源 | 先装 Python；`python -m pip install pefile`；`python -c "import pefile"` 能导入即确认 | MIT |
 | dnSpyEx | .NET 程序集反编译、资源与元数据查看/编辑、调试 | https://github.com/dnSpyEx/dnSpy/releases ；下载 Release 解压；启动后能打开 .NET 程序集；缺 .NET 运行时按提示补 | 见仓库 LICENSE |
 | ILSpy | .NET 反编译与资源查看 | https://github.com/icsharpcode/ILSpy/releases ；下载 Windows 安装版或 ZIP；启动确认 | MIT |
 | Ghidra | native 反汇编/反编译 | https://github.com/NationalSecurityAgency/ghidra/releases ；下载 ZIP；先装 JDK，`ghidraRun.bat` 能启动 | Apache-2.0 |
@@ -106,7 +106,7 @@
 - **strings**：切换 ASCII 与 Unicode/UTF-16LE 输出（不同版本参数不同）；结果只是线索，最终以解码或资源查看为准。
 - **Process Monitor**：过滤 `Process Name is <游戏 exe>`，看 `Path` 与 `Operation`（ReadFile / QueryOpen）确认实际读取的文件。
 - **Process Explorer**：用 `Find > Find Handle or DLL`（Ctrl+F）查某文件/DLL 被哪个进程加载；同时看命令行与子进程。
-- **Resource Hacker / pefile**：改资源前备份副本，改后重新打开核对；注意字符编码、语言块与长度限制。
+- **Resource Hacker / pefile**：Resource Hacker 用于编辑 Win32 资源，pefile 只用于只读解析与核对；需要脚本编辑时用 Resource Hacker 命令行或 Win32 BeginUpdateResource/UpdateResource API，不用 pefile 写回。改资源前备份副本，改后重新打开核对；注意字符编码、语言块与长度限制。
 - **dnSpyEx / ILSpy**：先只读查看，确认资源和字符串所在程序集后再决定是否编辑；只编辑副本。
 - **Ghidra**：需要 JDK（版本要求见官方）；只用于定位字符串引用、数据来源与解码逻辑，不自行脱壳；发现保护模块先停下来问用户（默认不继续）。
 - **x64dbg**：只用于确认数据来源或显示函数；遇到反调试或保护组件先停下来问用户（默认不继续）。
@@ -115,7 +115,7 @@
 - **fontTools / FontForge**：先只读核对 cmap/字形覆盖与度量，再决定换字体或补字模；字形表/图集与流式数据的约束见 `encoding-fonts.md`。
 - **Tesseract / GIMP / ffmpeg**：OCR 与缩略图结果只作草稿，最终以游戏内原尺寸渲染为准；影片字幕先查有无字幕轨，改视频前确认引擎支持的编解码（`scenarios.md` 场景 9/10）。
 - **GARbro / QuickBMS / GDRE Tools / FFDec / UABEA / AssetStudio / UnrealPak / repak / FModel / unrpa / rpatool / UndertaleModTool**：先只读解包、识别格式；脚本和工具从官方或项目页获取，并登记来源与哈希。加密资源、DRM 或完整性校验要先过保护确认门，不为了汉化去破解受保护内容。
-- **BepInEx / XUnity.AutoTranslator / Textractor**：属于加载、注入或定位层，先确认游戏是否受反作弊、完整性校验或 DRM 保护，再按 SKILL.md 的确认门处理。Textractor 只用于定位文本，不作为发布用的注入方案；适配器只作最后手段（`runtime-hooks.md`）。
+- **BepInEx / XUnity.AutoTranslator / Textractor**：属于加载、注入或定位层，先确认游戏是否受反作弊、完整性校验或 DRM 保护；即使没有保护，采用 BepInEx、代理 DLL、注入或运行时翻译适配器前也要取得用户对本次程序层改动的明确同意，并按 SKILL.md 的确认门处理。Textractor 只用于定位文本，不作为发布用的注入方案；适配器只作最后手段（`runtime-hooks.md`）。
 - 以上工具不随汉化发布包分发；发布只写名称、版本与官方链接，第三方运行时的再分发规则见所用汉化技能。
 
 ## 登记
