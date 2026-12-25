@@ -6,7 +6,8 @@
 
 - `MZ` 头之后有 `PE\0\0` → PE/Windows；只有 NE/LE 或 16 位 DOS → 老程序（场景 4）。
 - 可执行体不是 PE（如 `.js`、`.asar`、`.pak`、`.rpyc`、`.assets`）→ 先回到所用汉化技能的引擎判定；本技能只在真正卡在程序/打包层时才介入。
-- `.NET`：PE 导入表有 `mscoree.dll`，或带 CLR 头/元数据（`BSJB`）；DIE 通常会标出。
+- `.NET Framework` 传统程序集：PE 导入表有 `mscoree.dll`，或带 CLR 头/元数据（`BSJB`）；DIE 通常会标出，dnSpyEx 或 ILSpy 通常能直接展开。
+- 现代自包含 `.NET` / apphost：exe 可能只是原生启动宿主。看同目录是否有 `*.runtimeconfig.json`、`*.deps.json`、`coreclr.dll`/`hostfxr.dll`，以及同名托管 `.dll`。单文件发布（single-file bundle）可能没有独立 DLL，不能只凭缺少 `mscoree.dll` 就判为非 .NET；先只读确认是否单文件、是否混淆/签名/受保护，再决定走程序集资源还是数据层。
 - Electron：exe 同目录有 `resources/app.asar`；用 @electron/asar 查看结构。
 - 架构：COFF Machine，`0x14c` = x86、`0x8664` = x64、`0x1c0` = ARM、`0xaa64` = ARM64（用 PE-bear/DIE 看即可）。
 
@@ -14,7 +15,8 @@
 
 - **区段名**
   - 常见 MSVC：`.text`、`.rdata`、`.data`、`.rsrc`、`.reloc`，可能另有 `.pdata`。
-  - .NET：常见 `.text` + `.rsrc` + `.reloc`，导入表往往只有 `mscoree.dll`。
+  - .NET Framework 程序集：常见 `.text` + `.rsrc` + `.reloc`，导入表往往只有 `mscoree.dll`。
+  - 现代自包含 `.NET` 的 apphost：宿主本身是原生 PE，导入表不一定有 `mscoree.dll`；是否托管内容要看同目录的 `*.runtimeconfig.json`、`*.deps.json`、`coreclr.dll`/`hostfxr.dll`、同名 `.dll`，或单文件 bundle 特征。
   - 保护壳线索只能作为提示，不能仅凭它定性：`UPX0`/`UPX1`（UPX）、`.vmp0`/`.vmp1`（VMProtect）、`.themida`/`.winlice`（Themida/WinLicense）、`.aspack`/`.adata`（ASPack）、`.enigma`（Enigma Protector）、`.petite`、`.MPRESS`；另有入口点指向末区段、导入表极小、区段熵高、可读字符串很少等迹象。
 - **资源**：有 `.rsrc` 且 Resource Hacker 能展开 → 字符串表、对话框、图标、字体等（场景 2）。
 - **签名**：`Get-AuthenticodeSignature` 看 `Status` 与签名者；有签名只说明文件被签名，不代表不能汉化；改动会使签名失效，若程序校验签名 → 先停下来问用户（默认不继续）。

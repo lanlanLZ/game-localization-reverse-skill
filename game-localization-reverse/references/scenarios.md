@@ -66,12 +66,14 @@
 
 **怎么认**
 
-- DIE 标记 .NET，或者导入表里有 `mscoree.dll`、PE 含 CLR 头；dnSpyEx 或 ILSpy 能展开程序集。
-- 记录：.NET Framework 还是自包含的 .NET，是否有强名称签名、是否混淆，UI 用的是 WinForms、WPF 还是控制台。
+- 传统 `.NET Framework` 程序集：DIE 标记 .NET，或者导入表里有 `mscoree.dll`、PE 含 CLR 头；dnSpyEx 或 ILSpy 能展开程序集。
+- 现代自包含 `.NET`：exe 可能只是原生 apphost；看同目录的 `*.runtimeconfig.json`、`*.deps.json`、`coreclr.dll`/`hostfxr.dll` 及同名托管 `.dll`。单文件发布（single-file bundle）可能把托管 DLL 与运行时都打进 exe，先用只读方式确认是否单文件，不要当作纯 native 程序直接改资源。
+- 记录：.NET Framework 还是自包含的 .NET、是否单文件发布，是否有强名称签名、是否混淆，UI 用的是 WinForms、WPF 还是控制台。
 
 **怎么定位**
 
 - 用 dnSpyEx 打开副本，先只读查看 `Resources`（编入的 `.resources`）、窗体资源、WPF 的 BAML 或资源字典，以及代码里的硬编码字符串。
+- 单文件 bundle 不能按普通程序集直接展开时，先只读盘点同目录的 `*.runtimeconfig.json`、`*.deps.json` 与运行时文件，确认是否已混淆、签名或受保护；需要提取 bundle 时只在隔离副本上做，提取出的托管程序集再按上面的资源路线评估，不把它当作绕过保护/校验的手段。
 - 界面文案通常在 `Form*.resources`、`*View*.resources` 或 `Properties.Resources` 中；对话框文字可能在窗体资源里，未必集中在一个文件。
 - 先确认有没有外部语言包或本地化开关。程序自己支持本地化机制时，优先不改程序集。
 - WPF 若支持卫星资源程序集（`*.zh-CN.resources.dll`），优先考虑只新增的路线；先用 ILSpy 确认程序是否真的会加载它。
